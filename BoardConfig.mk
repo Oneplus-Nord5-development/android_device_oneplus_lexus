@@ -23,12 +23,6 @@ TARGET_SCREEN_DENSITY := 560
 # Kernel
 TARGET_KERNEL_ADDITIONAL_FLAGS += CONFIG_LEXUS_DTB=y
 
-TARGET_KERNEL_EXT_MODULES += \
-    awinic
-
-BOARD_VENDOR_KERNEL_MODULES_LOAD := $(filter-out aw8697.ko haptic.ko,$(BOARD_VENDOR_KERNEL_MODULES_LOAD)) aw_haptic_hv_v1_5.ko
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(filter-out aw8697.ko haptic.ko,$(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD)) aw_haptic_hv_v1_5.ko
-
 # Properties
 TARGET_ODM_PROP += $(DEVICE_PATH)/properties/odm.prop
 TARGET_SYSTEM_EXT_PROP += $(DEVICE_PATH)/properties/system_ext.prop
@@ -36,9 +30,6 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/properties/vendor.prop
 
 # Recovery
 TARGET_RECOVERY_UI_MARGIN_HEIGHT := 103
-
-# SEPolicy
-BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
 # Include the proprietary files BoardConfig.
 include vendor/oneplus/lexus/BoardConfigVendor.mk
