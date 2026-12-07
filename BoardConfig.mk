@@ -21,7 +21,9 @@ TARGET_CHARGE_RATE_MULTIPLIER := 1000
 TARGET_SCREEN_DENSITY := 560
 
 # Kernel
-TARGET_KERNEL_ADDITIONAL_FLAGS += CONFIG_LEXUS_DTB=y
+TARGET_KERNEL_CONFIG += vendor/oplus/lexus.config
+TARGET_KERNEL_EXT_MODULES += qcom/opensource/wlan/qcacld-3.0/.qca6750
+BOARD_VENDOR_KERNEL_MODULES_LOAD += icnss2.ko qca_cld3_qca6750.ko
 
 # Properties
 TARGET_ODM_PROP += $(DEVICE_PATH)/properties/odm.prop
